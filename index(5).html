@@ -1,0 +1,1462 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Santhosh Bakery, Veerapandi, Salem, Tamil Nadu. Fresh celebration cakes, Dairy Milk chocolates and traditional Indian sweets. சந்தோஷ் பேக்கரி, வீரபாண்டி, சேலம்.">
+  <meta name="theme-color" content="#4b2413">
+  <title>Santhosh Bakery | சந்தோஷ் பேக்கரி</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@400;600;700&family=Noto+Sans+Tamil:wght@400;700&family=Material+Symbols+Outlined&display=swap" rel="stylesheet">
+  <style>
+    /* ==========================================================
+       Santhosh Bakery - design tokens from the Figma file
+       ========================================================== */
+    :root {
+      --brown: #4b2413;
+      --red: #a51d1d;
+      --red-dark: #861616;
+      --gold: #e9aa39;
+      --cream: #f3e2c9;
+      --line: #efddc6;
+      --line-2: #ecd9bf;
+      --text: #342116;
+      --muted: #766457;
+      --page: #fffaf3;
+      --white: #ffffff;
+      --success: #2e7d4f;
+      --danger: #b3261e;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 6px 18px rgba(75, 36, 19, 0.10);
+      --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.12), 0 4px 6px -4px rgba(0, 0, 0, 0.12);
+      --radius: 17px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background: var(--page);
+      color: var(--text);
+      font-family: 'Poppins', 'Noto Sans Tamil', Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; }
+    button, input, select, textarea { font: inherit; }
+    h1, h2, h3 { margin: 0; font-family: 'Playfair Display', Georgia, serif; font-weight: 700; color: var(--brown); }
+    h1 { font-size: 56px; line-height: 62px; letter-spacing: -0.5px; }
+    h2 { font-size: 36px; line-height: 44px; letter-spacing: -0.25px; }
+    h3 { font-family: 'Poppins', 'Noto Sans Tamil', Arial, sans-serif; font-weight: 700; }
+    p { margin: 0; }
+    section[id] { scroll-margin-top: 84px; }
+    :focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+    [hidden] { display: none !important; }
+
+    /* Language: only the active language is visible */
+    html[data-lang="en"] [lang-only="ta"] { display: none !important; }
+    html[data-lang="ta"] [lang-only="en"] { display: none !important; }
+
+    .container { width: 100%; max-width: 1152px; margin: 0 auto; padding: 0 20px; }
+    .section { padding: 56px 0; border-top: 1px solid var(--line-2); }
+    .hero { border-top: 0; padding-top: 32px; }
+    .section-head { max-width: 672px; margin: 0 auto 32px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }
+    .section-head p { color: var(--muted); font-size: 15px; line-height: 24px; }
+
+    .material-symbols-outlined {
+      font-family: 'Material Symbols Outlined';
+      font-weight: normal; font-style: normal; font-size: 24px; line-height: 1;
+      letter-spacing: normal; text-transform: none; display: inline-block; white-space: nowrap;
+      direction: ltr; -webkit-font-feature-settings: 'liga'; font-feature-settings: 'liga';
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ---------- Header ---------- */
+    .site-header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(255, 250, 243, 0.96);
+      backdrop-filter: saturate(1.2) blur(8px);
+      border-bottom: 1px solid var(--line-2);
+    }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 72px; }
+    .brand { font-family: 'Playfair Display', Georgia, serif; font-weight: 700; font-size: 20px; color: var(--brown); text-decoration: none; white-space: nowrap; }
+    .main-nav { display: flex; align-items: center; gap: 20px; }
+    .main-nav a { text-decoration: none; font-size: 14px; font-weight: 600; color: var(--text); position: relative; padding: 4px 0; }
+    .main-nav a::after { content: ""; position: absolute; left: 0; bottom: -2px; width: 0; height: 2px; background: var(--red); transition: width 0.25s; }
+    .main-nav a:hover::after, .main-nav a.active::after { width: 100%; }
+    .main-nav a.active { color: var(--red); }
+    .nav-mobile-only { display: none !important; }
+    .header-actions { display: flex; align-items: center; gap: 10px; }
+
+    .lang-toggle {
+      display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px;
+      border: 1px solid var(--line-2); border-radius: 999px; background: var(--white);
+      font-size: 13px; color: var(--muted); cursor: pointer;
+    }
+    .lang-opt { padding: 0 2px; }
+    .lang-opt.active { color: var(--red); font-weight: 700; }
+    .lang-sep { color: var(--line-2); }
+
+    .menu-toggle {
+      display: none; flex-direction: column; justify-content: center; gap: 5px;
+      width: 42px; height: 42px; padding: 9px; border: 0; background: none; cursor: pointer; border-radius: 10px;
+    }
+    .menu-toggle span { display: block; height: 2px; border-radius: 2px; background: var(--brown); transition: transform 0.25s, opacity 0.2s; }
+    .menu-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+    .menu-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* ---------- Buttons ---------- */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 24px; border: 0; border-radius: 999px; cursor: pointer;
+      font-size: 14px; font-weight: 700; letter-spacing: 0.2px; line-height: 20px;
+      color: var(--white); text-decoration: none; white-space: nowrap;
+      transition: background 0.2s, transform 0.2s, box-shadow 0.2s, opacity 0.2s;
+    }
+    .btn:hover { transform: translateY(-1px); box-shadow: var(--shadow-md); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; box-shadow: none; }
+    .btn-primary { background: var(--red); }
+    .btn-primary:hover { background: var(--red-dark); }
+    .btn-dark { background: var(--brown); }
+    .btn-gold { background: var(--gold); color: var(--brown); }
+    .btn-outline { background: transparent; color: var(--brown); border: 1.5px solid var(--brown); }
+    .btn-sm { padding: 8px 16px; font-size: 13px; }
+    .btn .material-symbols-outlined { font-size: 18px; }
+    .btn-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    .btn-row-center { justify-content: center; }
+
+    /* ---------- Reveal animation ---------- */
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.in-view { opacity: 1; transform: none; }
+
+    /* ---------- Media placeholders (used until a real photo loads) ---------- */
+    .media { position: relative; width: 100%; overflow: hidden; background: linear-gradient(135deg, #f7e7cf, #ead0a8); border-radius: var(--radius); }
+    .media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.5s, transform 0.6s; }
+    .media img.loaded { opacity: 1; }
+    .media:hover img.loaded { transform: scale(1.03); }
+    .media-placeholder { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; color: #9a7a5c; text-align: center; padding: 12px; }
+    .media-placeholder .material-symbols-outlined { font-size: 44px; color: var(--brown); opacity: 0.55; }
+    .media-placeholder small { font-size: 12px; color: var(--muted); }
+    .media img.loaded + .media-placeholder { display: none; }
+
+    /* ---------- Hero ---------- */
+    .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+    .hero-text { display: flex; flex-direction: column; gap: 18px; align-items: flex-start; }
+    .eyebrow { color: #9a581c; font-size: 12px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; }
+    .lead { font-size: 17px; line-height: 28px; max-width: 540px; }
+    .tamil-strip { padding: 12px 18px; border: 1px solid var(--line-2); border-radius: 10px; background: var(--cream); font-size: 15px; color: var(--brown); }
+    .status-pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 700; background: var(--white); border: 1px solid var(--line-2); }
+    .status-dot { width: 9px; height: 9px; border-radius: 50%; background: #9aa0a6; }
+    .status-pill.open .status-dot { background: var(--success); box-shadow: 0 0 0 4px rgba(46, 125, 79, 0.18); }
+    .status-pill.closed .status-dot { background: var(--danger); }
+    .hero-media { height: 420px; border: 1px solid var(--line); box-shadow: var(--shadow-lg); border-radius: 22px; }
+
+    /* ---------- Product cards ---------- */
+    .cards-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .card { display: flex; flex-direction: column; overflow: hidden; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-sm); transition: transform 0.3s, box-shadow 0.3s; }
+    .card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+    .card .media { height: 224px; border-radius: 0; }
+    .card-body { display: flex; flex-direction: column; flex: 1; gap: 8px; padding: 18px; }
+    .card-title { font-size: 18px; line-height: 26px; color: var(--red); }
+    .card-text { color: var(--muted); font-size: 15px; line-height: 24px; flex: 1; }
+    .card-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 12px; border-top: 1px solid var(--line); flex-wrap: wrap; }
+    .price { font-size: 14px; font-weight: 700; color: var(--brown); }
+    .price-link { color: var(--brown); text-decoration: none; }
+    .price-link:hover { color: var(--red); text-decoration: underline; }
+    .list-state { grid-column: 1 / -1; text-align: center; padding: 36px 16px; color: var(--muted); display: flex; flex-direction: column; align-items: center; gap: 12px; }
+    .spinner { width: 34px; height: 34px; border: 3px solid var(--line-2); border-top-color: var(--red); border-radius: 50%; animation: spin 0.8s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .notice { grid-column: 1 / -1; display: flex; gap: 10px; align-items: center; padding: 12px 16px; border-radius: 12px; background: #fff4df; border: 1px solid #f1d9a6; color: #6b4a12; font-size: 14px; }
+
+    /* ---------- Story ---------- */
+    .story { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: center; padding: 33px; background: var(--cream); border: 1px solid var(--line-2); border-radius: 22px; }
+    .story .media { height: 320px; }
+    .story-text { display: flex; flex-direction: column; gap: 16px; font-size: 15px; line-height: 25px; }
+
+    /* ---------- Gallery ---------- */
+    .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .figure { margin: 0; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-sm); }
+    .figure button { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
+    .figure .media { height: 208px; border-radius: 0; }
+    .figure figcaption { padding: 10px 12px; text-align: center; font-size: 14px; font-weight: 700; color: var(--brown); }
+    .lightbox { position: fixed; inset: 0; z-index: 100; background: rgba(30, 14, 6, 0.9); display: flex; align-items: center; justify-content: center; padding: 24px; }
+    .lightbox-stage { max-width: 960px; width: 100%; text-align: center; }
+    .lightbox-stage .media { height: min(70vh, 560px); border-radius: 14px; }
+    .lightbox-caption { color: #fff0d7; margin-top: 14px; font-weight: 600; }
+    .lb-btn { position: absolute; top: 50%; transform: translateY(-50%); width: 48px; height: 48px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, 0.15); color: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+    .lb-btn:hover { background: rgba(255, 255, 255, 0.28); }
+    .lb-prev { left: 20px; }
+    .lb-next { right: 20px; }
+    .lb-close { top: 20px; right: 20px; transform: none; }
+
+    /* ---------- Shop info ---------- */
+    .info-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .info-card { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 26px; text-align: center; background: var(--cream); border: 1px solid var(--line-2); border-radius: var(--radius); }
+    .info-card p { font-size: 15px; line-height: 24px; }
+    .info-icon { font-size: 36px; color: var(--red); }
+    .info-title { font-size: 18px; line-height: 26px; color: var(--red); }
+    .info-strong { font-weight: 700; color: var(--brown) !important; }
+    .info-phone { font-family: 'Playfair Display', Georgia, serif; font-weight: 700; font-size: 24px; line-height: 32px; color: var(--brown); }
+    .info-card .btn { margin-top: 8px; }
+    .badge { margin-top: 4px; padding: 6px 16px; border-radius: 999px; background: var(--gold); color: var(--brown); font-size: 14px; font-weight: 700; }
+    .hours-table { border-collapse: collapse; font-size: 14px; margin-top: 4px; }
+    .hours-table td { padding: 2px 10px; text-align: left; }
+    .hours-table td:last-child { font-weight: 700; color: var(--brown); }
+
+    /* ---------- Contact band ---------- */
+    .contact-band { padding: 40px 24px; text-align: center; background: var(--brown); border-radius: 22px; color: var(--white); box-shadow: var(--shadow-lg); display: flex; flex-direction: column; align-items: center; gap: 16px; }
+    .contact-band h2 { color: var(--white); }
+    .contact-lead { color: #fff0d7; font-size: 17px; line-height: 28px; max-width: 672px; }
+    .contact-info { display: flex; flex-wrap: wrap; justify-content: center; gap: 24px; }
+    .contact-item { display: inline-flex; align-items: center; gap: 8px; color: #fff0d7; font-size: 15px; text-decoration: none; }
+    .contact-item .material-symbols-outlined { font-size: 24px; color: var(--gold); }
+    a.contact-item:hover { color: var(--white); }
+
+    /* ---------- Enquiry form ---------- */
+    .enquiry { margin-top: 32px; background: var(--white); border: 1px solid var(--line); border-radius: 22px; padding: 32px; box-shadow: var(--shadow-md); }
+    .enquiry-head { margin-bottom: 22px; text-align: center; }
+    .enquiry-head h3 { font-size: 24px; line-height: 32px; }
+    .enquiry-head p { color: var(--muted); font-size: 14px; margin-top: 6px; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 20px; }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { font-size: 13px; font-weight: 700; color: var(--brown); }
+    .req { color: var(--red); }
+    .field input, .field select, .field textarea {
+      width: 100%; padding: 11px 14px; border: 1.5px solid var(--line-2); border-radius: 12px;
+      background: #fffdf9; color: var(--text); font-size: 15px; transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .field textarea { min-height: 110px; resize: vertical; }
+    .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--red); box-shadow: 0 0 0 3px rgba(165, 29, 29, 0.12); }
+    .field.invalid input, .field.invalid select, .field.invalid textarea { border-color: var(--danger); background: #fff6f5; }
+    .field-error { color: var(--danger); font-size: 12px; min-height: 16px; }
+    .field-hint { color: var(--muted); font-size: 12px; }
+    .char-count { align-self: flex-end; font-size: 12px; color: var(--muted); }
+    .hp-field { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+    .form-actions { display: flex; flex-direction: column; align-items: center; gap: 14px; margin-top: 22px; }
+    .form-actions .btn { min-width: 220px; }
+    .form-message { display: flex; align-items: flex-start; gap: 10px; padding: 12px 16px; border-radius: 12px; font-size: 14px; width: 100%; }
+    .form-message.success { background: #e8f5ec; color: #1f5d37; border: 1px solid #bfe3cb; }
+    .form-message.error { background: #fdecea; color: #7a1b15; border: 1px solid #f2c4bf; }
+    .btn-loading .btn-label { opacity: 0.85; }
+
+    /* ---------- Toast ---------- */
+    .toast-region { position: fixed; right: 20px; bottom: 20px; z-index: 200; display: flex; flex-direction: column; gap: 10px; max-width: min(380px, calc(100vw - 40px)); }
+    .toast { padding: 14px 18px; border-radius: 12px; color: #fff; box-shadow: var(--shadow-lg); font-size: 14px; animation: toastIn 0.3s ease; }
+    .toast.success { background: var(--success); }
+    .toast.error { background: var(--danger); }
+    .toast.info { background: var(--brown); }
+    @keyframes toastIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+    /* ---------- Footer ---------- */
+    .site-footer { border-top: 1px solid var(--line-2); padding: 26px 0; background: var(--white); }
+    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; font-size: 13px; color: var(--muted); }
+    .footer-inner a { color: var(--brown); text-decoration: none; font-weight: 600; }
+    .footer-inner a:hover { color: var(--red); }
+
+    /* ---------- Tablet ---------- */
+    @media (max-width: 1024px) {
+      h1 { font-size: 46px; line-height: 52px; }
+      .main-nav { gap: 14px; }
+      .main-nav a { font-size: 13px; }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    /* ---------- Mobile nav and layout ---------- */
+    @media (max-width: 960px) {
+      .menu-toggle { display: flex; }
+      .btn-header-call { display: none; }
+      .main-nav {
+        display: none; position: absolute; top: 72px; left: 0; right: 0;
+        flex-direction: column; align-items: stretch; gap: 0; padding: 8px 20px 16px;
+        background: var(--white); border-bottom: 1px solid var(--line-2); box-shadow: var(--shadow-lg);
+      }
+      .main-nav.open { display: flex; }
+      .main-nav a { padding: 13px 0; border-bottom: 1px solid var(--line); }
+      .main-nav a::after { display: none; }
+      .nav-mobile-only { display: flex !important; align-items: center; gap: 8px; color: var(--red) !important; }
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero-media { height: 320px; }
+      .cards-3, .info-grid { grid-template-columns: 1fr; }
+      .cards-3 { grid-template-columns: repeat(2, 1fr); }
+      .info-grid { grid-template-columns: 1fr; }
+      .story { grid-template-columns: 1fr; }
+      .story .media { height: 260px; }
+      h2 { font-size: 30px; line-height: 38px; }
+    }
+
+    /* ---------- Phones ---------- */
+    @media (max-width: 640px) {
+      .container { padding: 0 16px; }
+      .section { padding: 40px 0; }
+      .header-inner { height: 64px; }
+      .main-nav { top: 64px; }
+      .brand { font-size: 17px; }
+      h1 { font-size: 36px; line-height: 42px; }
+      h2 { font-size: 26px; line-height: 34px; }
+      .lead { font-size: 15px; line-height: 25px; }
+      .hero-media { height: 240px; }
+      .cards-3 { grid-template-columns: 1fr; }
+      .card .media { height: 210px; }
+      .gallery-grid { grid-template-columns: 1fr; }
+      .story { padding: 18px; gap: 20px; }
+      .info-card { padding: 20px; }
+      .contact-band { padding: 28px 16px; }
+      .contact-info { flex-direction: column; align-items: center; gap: 14px; }
+      .enquiry { padding: 20px 16px; border-radius: 18px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .form-actions .btn { width: 100%; min-width: 0; }
+      .btn-row .btn { flex: 1 1 auto; }
+      .lang-toggle { padding: 5px 10px; font-size: 12px; }
+      .toast-region { left: 16px; right: 16px; bottom: 16px; max-width: none; }
+      .lb-prev { left: 8px; } .lb-next { right: 8px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================ HEADER ============================ -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#home" data-i18n="brand">SANTHOSH BAKERY</a>
+
+      <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+        <a href="#home" data-nav="home" data-i18n="nav_home">Home</a>
+        <a href="#products" data-nav="products" data-i18n="nav_products">Products</a>
+        <a href="#history" data-nav="history" data-i18n="nav_history">Our History</a>
+        <a href="#gallery" data-nav="gallery" data-i18n="nav_gallery">Gallery</a>
+        <a href="#location" data-nav="location" data-i18n="nav_location">Location</a>
+        <a href="#contact" data-nav="contact" data-i18n="nav_contact">Contact</a>
+        <a class="nav-mobile-only" href="tel:+918838116384">
+          <span class="material-symbols-outlined" aria-hidden="true">call</span>
+          <span data-i18n="btn_call">Call Now</span> — 8838116384
+        </a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="lang-toggle" id="lang-toggle" aria-label="Switch language">
+          <span class="lang-opt" data-set="en">English</span>
+          <span class="lang-sep" aria-hidden="true">|</span>
+          <span class="lang-opt" data-set="ta">தமிழ்</span>
+        </button>
+        <a class="btn btn-primary btn-sm btn-header-call" href="tel:+918838116384">
+          <span class="material-symbols-outlined" aria-hidden="true">call</span>
+          <span data-i18n="btn_call">Call Now</span>
+        </a>
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-controls="main-nav" aria-expanded="false" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ============================ HERO ============================ -->
+    <section id="home" class="section hero">
+      <div class="container hero-grid">
+        <div class="hero-text reveal">
+          <p class="eyebrow" data-i18n="hero_eyebrow">Fresh bakes... Happy moments...</p>
+          <h1 data-i18n="brand">SANTHOSH BAKERY</h1>
+          <p class="lead" data-i18n="hero_lead">Welcome to Santhosh Bakery in Veerapandi, Salem. Enjoy freshly baked celebration cakes, rich Dairy Milk chocolates, and traditional Indian sweets made for every happy occasion.</p>
+          <div class="tamil-strip">சேலம் வீரபாண்டி சந்தோஷ் பேக்கரிக்கு நல்வரவு! — Fresh Bakes... Happy Moments...</div>
+          <div id="shop-status" class="status-pill" aria-live="polite">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="shop-status-text" data-i18n="status_checking">Checking opening status…</span>
+          </div>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="#products">
+              <span data-i18n="btn_explore">Explore Products</span>
+            </a>
+            <a class="btn btn-dark" href="tel:+918838116384">
+              <span class="material-symbols-outlined" aria-hidden="true">call</span>
+              <span data-i18n="btn_call">Call Now</span>
+            </a>
+          </div>
+        </div>
+        <div class="media hero-media reveal" data-image="hero">
+          <img alt="Rich chocolate celebration cake at Santhosh Bakery" data-i18n-alt="hero_alt">
+          <div class="media-placeholder">
+            <span class="material-symbols-outlined" aria-hidden="true">cake</span>
+            <small data-i18n="photo_pending">Photo coming soon</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ PRODUCTS ============================ -->
+    <section id="products" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2 data-i18n="products_title">Our Products</h2>
+          <p data-i18n="products_sub">Handpicked cakes, chocolates, and traditional sweets for every celebration.</p>
+        </div>
+        <div class="cards-3" id="product-grid" aria-live="polite">
+          <!-- Filled by JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ OUR HISTORY ============================ -->
+    <section id="history" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2 data-i18n="story_title">Our Bakery Story</h2>
+          <p data-i18n="story_sub">A warm welcome from Santhosh Bakery, Veerapandi, Salem.</p>
+        </div>
+        <div class="story reveal">
+          <div class="media" data-image="story">
+            <img alt="Santhosh Bakery shop counter and display" data-i18n-alt="story_alt">
+            <div class="media-placeholder">
+              <span class="material-symbols-outlined" aria-hidden="true">storefront</span>
+              <small data-i18n="photo_pending">Photo coming soon</small>
+            </div>
+          </div>
+          <div class="story-text">
+            <p lang-only="en">Santhosh Bakery welcomes you in Veerapandi, Salem. We are dedicated to making your everyday moments and family celebrations sweeter with freshly baked cakes, Dairy Milk chocolates, and traditional Indian sweets. Visit our bakery to enjoy warm hospitality and pick out delicious treats for yourself, your family, and your friends.</p>
+            <p lang-only="ta">சேலம் வீரபாண்டியில் சந்தோஷ் பேக்கரி உங்களை அன்புடன் வரவேற்கிறது. கேக்குகள், டெய்ரி மில்க் சாக்லேட்டுகள் மற்றும் இனிப்புகள் மூலம் உங்கள் அன்றாட தருணங்களையும் கொண்டாட்டங்களையும் இனிமையாக்க விரும்புகிறோம். உங்களுக்கும் உங்கள் குடும்பத்தினருக்கும் நண்பர்களுக்கும் பிடித்த இனிப்புகளைத் தேர்வு செய்ய எங்கள் கடைக்கு வாருங்கள்.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ PHOTO GALLERY ============================ -->
+    <section id="gallery" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2 data-i18n="gallery_title">Photo Gallery</h2>
+          <p data-i18n="gallery_sub">A glimpse of our cakes, chocolates, sweets, fresh bread, and bakery counter.</p>
+        </div>
+        <div class="gallery-grid" id="gallery-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ============================ SHOP INFORMATION (LOCATION) ============================ -->
+    <section id="location" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2 data-i18n="shop_title">Shop Information</h2>
+          <p data-i18n="shop_sub">Visit Santhosh Bakery in Veerapandi, Salem — we look forward to serving you.</p>
+        </div>
+        <div class="info-grid">
+          <article class="info-card reveal">
+            <span class="material-symbols-outlined info-icon" aria-hidden="true">schedule</span>
+            <h3 class="info-title" data-i18n="hours_title">Opening Hours</h3>
+            <table class="hours-table">
+              <tr><td data-i18n="opening_time">Opening Time:</td><td data-field="openingTime">10:00 AM</td></tr>
+              <tr><td data-i18n="closing_time">Closing Time:</td><td data-field="closingTime">10:00 PM</td></tr>
+            </table>
+            <p class="info-strong" data-i18n="sunday_holiday">Sunday: Holiday</p>
+            <span class="badge" data-i18n="mon_sat">Mon – Sat Open</span>
+          </article>
+
+          <article class="info-card reveal">
+            <span class="material-symbols-outlined info-icon" aria-hidden="true">storefront</span>
+            <h3 class="info-title" data-i18n="location_title">Shop Location</h3>
+            <p class="info-strong"><span data-i18n="shop_name_label">Shop Name:</span> <span data-field="name">Santhosh Bakery</span></p>
+            <p><span data-i18n="location_label">Location:</span> <span data-field="address">Veerapandi, Salem, Tamil Nadu, India</span></p>
+            <a class="btn btn-primary btn-sm" id="maps-link" href="https://www.google.com/maps/search/?api=1&amp;query=Santhosh%20Bakery%2C%20Veerapandi%2C%20Salem%2C%20Tamil%20Nadu%2C%20India" target="_blank" rel="noopener noreferrer">
+              <span class="material-symbols-outlined" aria-hidden="true">location_on</span>
+              <span data-i18n="btn_maps">Open in Google Maps</span>
+            </a>
+          </article>
+
+          <article class="info-card reveal">
+            <span class="material-symbols-outlined info-icon" aria-hidden="true">call</span>
+            <h3 class="info-title" data-i18n="phone_title">Contact Number</h3>
+            <p class="info-phone">8838116384</p>
+            <p data-i18n="phone_sub">Call us for cake orders, sweets, and chocolate enquiries.</p>
+            <a class="btn btn-primary btn-sm" href="tel:+918838116384">
+              <span class="material-symbols-outlined" aria-hidden="true">call</span>
+              <span data-i18n="btn_call">Call Now</span>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ CONTACT + ENQUIRY ============================ -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="contact-band reveal">
+          <h2 data-i18n="contact_title">Contact Santhosh Bakery</h2>
+          <p class="contact-lead" data-i18n="contact_lead">We are happy to help with your celebration cakes, chocolates, and sweet orders.</p>
+          <div class="contact-info">
+            <a class="contact-item" href="tel:+918838116384">
+              <span class="material-symbols-outlined" aria-hidden="true">call</span><span>8838116384</span>
+            </a>
+            <a class="contact-item" href="https://www.google.com/maps/search/?api=1&amp;query=Santhosh%20Bakery%2C%20Veerapandi%2C%20Salem%2C%20Tamil%20Nadu%2C%20India" target="_blank" rel="noopener noreferrer">
+              <span class="material-symbols-outlined" aria-hidden="true">location_on</span><span data-field="address">Veerapandi, Salem, Tamil Nadu, India</span>
+            </a>
+            <div class="contact-item">
+              <span class="material-symbols-outlined" aria-hidden="true">schedule</span>
+              <span><span data-field="openingTime">10:00 AM</span> – <span data-field="closingTime">10:00 PM</span> (<span data-i18n="sunday_holiday">Sunday: Holiday</span>)</span>
+            </div>
+          </div>
+          <div class="btn-row btn-row-center">
+            <a class="btn btn-gold" href="tel:+918838116384">
+              <span class="material-symbols-outlined" aria-hidden="true">call</span>
+              <span data-i18n="btn_call">Call Now</span> — 8838116384
+            </a>
+            <a class="btn btn-primary" href="https://www.google.com/maps/search/?api=1&amp;query=Santhosh%20Bakery%2C%20Veerapandi%2C%20Salem%2C%20Tamil%20Nadu%2C%20India" target="_blank" rel="noopener noreferrer">
+              <span class="material-symbols-outlined" aria-hidden="true">directions</span>
+              <span data-i18n="btn_directions">Get Directions</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Enquiry form: saves to the "Enquiries" sheet through Code.gs -->
+        <form class="enquiry reveal" id="enquiry-form" novalidate>
+          <div class="enquiry-head">
+            <h3 data-i18n="form_title">Send us an enquiry</h3>
+            <p data-i18n="form_sub">Tell us what you need and we will get back to you. Fields marked * are required.</p>
+          </div>
+
+          <div class="form-grid">
+            <div class="field" data-field-wrap="name">
+              <label for="f-name"><span data-i18n="f_name">Full name</span> <span class="req">*</span></label>
+              <input id="f-name" name="name" type="text" autocomplete="name" maxlength="80" required>
+              <span class="field-error" id="e-name" role="alert"></span>
+            </div>
+            <div class="field" data-field-wrap="phone">
+              <label for="f-phone"><span data-i18n="f_phone">Mobile number</span> <span class="req">*</span></label>
+              <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="14" placeholder="98765 43210" required>
+              <span class="field-error" id="e-phone" role="alert"></span>
+            </div>
+            <div class="field" data-field-wrap="email">
+              <label for="f-email"><span data-i18n="f_email">Email</span> <span class="field-hint" data-i18n="optional">(optional)</span></label>
+              <input id="f-email" name="email" type="email" autocomplete="email" maxlength="120">
+              <span class="field-error" id="e-email" role="alert"></span>
+            </div>
+            <div class="field" data-field-wrap="product">
+              <label for="f-product"><span data-i18n="f_product">Product</span> <span class="field-hint" data-i18n="optional">(optional)</span></label>
+              <select id="f-product" name="product">
+                <option value="" data-i18n="f_product_any">Any / not sure</option>
+              </select>
+              <span class="field-error" id="e-product" role="alert"></span>
+            </div>
+            <div class="field" data-field-wrap="preferred_date">
+              <label for="f-date"><span data-i18n="f_date">Preferred date</span> <span class="field-hint" data-i18n="optional">(optional)</span></label>
+              <input id="f-date" name="preferred_date" type="date">
+              <span class="field-error" id="e-preferred_date" role="alert"></span>
+            </div>
+            <div class="field full" data-field-wrap="message">
+              <label for="f-message"><span data-i18n="f_message">Message</span> <span class="field-hint" data-i18n="optional">(optional)</span></label>
+              <textarea id="f-message" name="message" maxlength="500" data-i18n-ph="f_message_ph" placeholder="Cake design, quantity, flavour, or any other request"></textarea>
+              <div class="char-count"><span id="msg-count">0</span>/500</div>
+              <span class="field-error" id="e-message" role="alert"></span>
+            </div>
+          </div>
+
+          <!-- Honeypot: hidden from people, filled only by bots -->
+          <div class="hp-field" aria-hidden="true">
+            <label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+          </div>
+
+          <div class="form-actions">
+            <div id="form-message" class="form-message" role="status" hidden></div>
+            <button type="submit" class="btn btn-primary" id="submit-btn">
+              <span class="material-symbols-outlined" aria-hidden="true">send</span>
+              <span class="btn-label" data-i18n="f_submit">Send enquiry</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© <span id="year"></span> <span data-field="name">Santhosh Bakery</span> · Veerapandi, Salem</span>
+      <span><a href="tel:+918838116384">8838116384</a> · <a href="#home" data-i18n="nav_home">Home</a></span>
+    </div>
+  </footer>
+
+  <!-- Lightbox (gallery) -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Gallery image" hidden>
+    <button type="button" class="lb-btn lb-close" data-lb="close" aria-label="Close">
+      <span class="material-symbols-outlined" aria-hidden="true">close</span>
+    </button>
+    <button type="button" class="lb-btn lb-prev" data-lb="prev" aria-label="Previous image">
+      <span class="material-symbols-outlined" aria-hidden="true">chevron_left</span>
+    </button>
+    <div class="lightbox-stage">
+      <div class="media" id="lb-media">
+        <img id="lb-img" alt="">
+        <div class="media-placeholder"><span class="material-symbols-outlined" aria-hidden="true">image</span></div>
+      </div>
+      <p class="lightbox-caption" id="lb-caption"></p>
+    </div>
+    <button type="button" class="lb-btn lb-next" data-lb="next" aria-label="Next image">
+      <span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
+    </button>
+  </div>
+
+  <div class="toast-region" id="toast-region" aria-live="polite"></div>
+
+  <script>
+  /* ==========================================================
+     CONFIGURATION
+     API_URL: the Apps Script Web App (Code.gs) that provides live data.
+     If it cannot be reached, the page shows built-in content and
+     the form reports a clear error instead of pretending to save.
+     ========================================================== */
+  var CONFIG = {
+    API_URL: 'https://script.google.com/macros/s/AKfycbwxDw3T0eTyayKUcgLW-2sfsptBpuq57cuBJJp2grft_c93nb0NpcDPOWgW5Ntpgxxs/exec',
+    REQUEST_TIMEOUT_MS: 15000,
+    TIMEZONE: 'Asia/Kolkata',
+    OPEN_HOUR: 10,
+    CLOSE_HOUR: 22,
+    CLOSED_WEEKDAY: 'Sun',
+    LANG_KEY: 'santhosh-bakery-lang'
+  };
+
+  /* ==========================================================
+     IMAGES
+     Each value may be any of:
+       - an embedded image:  data:image/jpeg;base64,...
+       - a direct HTTPS image URL
+       - a Google Drive share link or file ID (file must be
+         shared "Anyone with the link")
+     Leave a value empty to keep the "Photo coming soon" placeholder.
+     ========================================================== */
+  var IMAGES = {
+    hero: '',
+    story: '',
+    products: {
+      'Cakes': '',
+      'Dairy Milk Chocolates': '',
+      'Indian Sweets': ''
+    },
+    gallery: ['', '', '', '', '', '']
+  };
+
+  /* Turns a configured value into a URL the browser can load. Returns '' if unusable. */
+  function imageSource(value) {
+    var v = String(value || '').trim();
+    if (!v) return '';
+    if (/^data:image\/(jpeg|png|webp|gif);base64,[A-Za-z0-9+\/=\s]+$/.test(v)) return v.replace(/\s+/g, '');
+    // Drive links and bare file IDs first, so a Drive share link is never used as a raw URL
+    var match = v.match(/drive\.google\.com\/.*?\/d\/([A-Za-z0-9_-]{10,})/) || v.match(/drive\.google\.com\/.*?[?&]id=([A-Za-z0-9_-]{10,})/);
+    if (match) return 'https://drive.google.com/thumbnail?id=' + encodeURIComponent(match[1]) + '&sz=w1200';
+    if (/^[A-Za-z0-9_-]{10,}$/.test(v)) return 'https://drive.google.com/thumbnail?id=' + encodeURIComponent(v) + '&sz=w1200';
+    if (/^https:\/\//i.test(v)) return v;
+    return '';
+  }
+
+  /* Built-in content (matches the Figma design). Used when the live data
+     cannot be loaded. Prices are blank on purpose: no invented prices. */
+  var FALLBACK = {
+    settings: {
+      name: 'Santhosh Bakery',
+      phone: '8838116384',
+      address: 'Veerapandi, Salem, Tamil Nadu, India',
+      mapsQuery: 'Santhosh Bakery, Veerapandi, Salem, Tamil Nadu, India',
+      openingTime: '10:00 AM',
+      closingTime: '10:00 PM',
+      heroImageUrl: imageSource(IMAGES.hero),
+      storyImageUrl: imageSource(IMAGES.story)
+    },
+    products: [
+      { name_en: 'Cakes', name_ta: 'கேக்குகள்',
+        description_en: 'Freshly baked birthday cakes, chocolate truffle cakes, and delicious pastries crafted for your special moments.',
+        description_ta: 'பிறந்தநாள் கேக்குகள், சாக்லேட் ட்ரஃபிள் கேக்குகள் மற்றும் சுவையான பேஸ்ட்ரிகள்.',
+        priceLabel: '', imageUrl: imageSource(IMAGES.products['Cakes']) },
+      { name_en: 'Dairy Milk Chocolates', name_ta: 'டெய்ரி மில்க் சாக்லேட்டுகள்',
+        description_en: 'Creamy, smooth Dairy Milk chocolates and gift bars loved by kids, families, and chocolate enthusiasts.',
+        description_ta: 'மென்மையான டெய்ரி மில்க் சாக்லேட்டுகள் மற்றும் பரிசுப் பட்டைகள்.',
+        priceLabel: '', imageUrl: imageSource(IMAGES.products['Dairy Milk Chocolates']) },
+      { name_en: 'Indian Sweets', name_ta: 'இந்திய இனிப்புகள்',
+        description_en: 'Authentic traditional Indian sweets including ladoo, Mysore pak, and festive boxes prepared with care.',
+        description_ta: 'லட்டு, மைசூர் பாக் மற்றும் பண்டிகைப் பெட்டிகள்.',
+        priceLabel: '', imageUrl: imageSource(IMAGES.products['Indian Sweets']) }
+    ],
+    gallery: [
+      { caption_en: 'Cakes', caption_ta: 'கேக்குகள்', imageUrl: imageSource(IMAGES.gallery[0]) },
+      { caption_en: 'Chocolates', caption_ta: 'சாக்லேட்டுகள்', imageUrl: imageSource(IMAGES.gallery[1]) },
+      { caption_en: 'Sweets', caption_ta: 'இனிப்புகள்', imageUrl: imageSource(IMAGES.gallery[2]) },
+      { caption_en: 'Bread', caption_ta: 'ரொட்டி', imageUrl: imageSource(IMAGES.gallery[3]) },
+      { caption_en: 'Bakery Shop Interior', caption_ta: 'பேக்கரி கடை உட்புறம்', imageUrl: imageSource(IMAGES.gallery[4]) },
+      { caption_en: 'Bakery Products', caption_ta: 'பேக்கரி தயாரிப்புகள்', imageUrl: imageSource(IMAGES.gallery[5]) }
+    ]
+  };
+
+  /* Translations for labels that are not product/gallery data */
+  var I18N = {
+    brand: ['SANTHOSH BAKERY', 'சந்தோஷ் பேக்கரி'],
+    nav_home: ['Home', 'முகப்பு'],
+    nav_products: ['Products', 'தயாரிப்புகள்'],
+    nav_history: ['Our History', 'எங்கள் வரலாறு'],
+    nav_gallery: ['Gallery', 'படத்தொகுப்பு'],
+    nav_location: ['Location', 'இருப்பிடம்'],
+    nav_contact: ['Contact', 'தொடர்பு'],
+    btn_call: ['Call Now', 'இப்போது அழையுங்கள்'],
+    btn_explore: ['Explore Products', 'தயாரிப்புகளைப் பாருங்கள்'],
+    btn_maps: ['Open in Google Maps', 'கூகுள் வரைபடத்தில் திறக்க'],
+    btn_directions: ['Get Directions', 'வழிகாட்டுதல் பெறுக'],
+    btn_order: ['Order', 'ஆர்டர் செய்ய'],
+    btn_contact_price: ['Contact Us for Price', 'விலைக்கு எங்களைத் தொடர்பு கொள்ளுங்கள்'],
+    hero_eyebrow: ['Fresh bakes... Happy moments...', 'புதிய சுவை... மகிழ்ச்சியான தருணங்கள்...'],
+    hero_lead: ['Welcome to Santhosh Bakery in Veerapandi, Salem. Enjoy freshly baked celebration cakes, rich Dairy Milk chocolates, and traditional Indian sweets made for every happy occasion.', 'சேலம் வீரபாண்டியில் உள்ள சந்தோஷ் பேக்கரிக்கு வரவேற்கிறோம்! ஒவ்வொரு மகிழ்ச்சியான நிகழ்விற்கும் தயாரிக்கப்பட்ட புதிதாக சுடப்பட்ட கொண்டாட்டக் கேக்குகள், சுவையான டெய்ரி மில்க் சாக்லேட்டுகள் மற்றும் பாரம்பரிய இந்திய இனிப்புகளை அனுபவியுங்கள்.'],
+    hero_alt: ['Rich chocolate celebration cake at Santhosh Bakery', 'சந்தோஷ் பேக்கரியின் சாக்லேட் கேக்'],
+    story_alt: ['Santhosh Bakery shop counter and display', 'சந்தோஷ் பேக்கரி கடை கவுண்டர்'],
+    photo_pending: ['Photo coming soon', 'புகைப்படம் விரைவில்'],
+    status_checking: ['Checking opening status…', 'திறந்திருக்கிறதா என சரிபார்க்கிறது…'],
+    status_open: ['Open now', 'இப்போது திறந்துள்ளது'],
+    status_closed: ['Closed now', 'இப்போது மூடப்பட்டுள்ளது'],
+    status_holiday: ['Closed today (Holiday)', 'இன்று மூடப்பட்டுள்ளது (விடுமுறை)'],
+    products_title: ['Our Products', 'எங்கள் தயாரிப்புகள்'],
+    products_sub: ['Handpicked cakes, chocolates, and traditional sweets for every celebration.', 'ஒவ்வொரு கொண்டாட்டத்திற்கும் தேர்ந்தெடுக்கப்பட்ட கேக்குகள், சாக்லேட்டுகள் மற்றும் பாரம்பரிய இனிப்புகள்.'],
+    story_title: ['Our Bakery Story', 'எங்கள் பேக்கரி கதை'],
+    story_sub: ['A warm welcome from Santhosh Bakery, Veerapandi, Salem.', 'வீரபாண்டி, சேலத்திலிருந்து சந்தோஷ் பேக்கரியின் அன்பான வரவேற்பு.'],
+    gallery_title: ['Photo Gallery', 'புகைப்படத் தொகுப்பு'],
+    gallery_sub: ['A glimpse of our cakes, chocolates, sweets, fresh bread, and bakery counter.', 'எங்கள் கேக்குகள், சாக்லேட்டுகள், இனிப்புகள், புதிய ரொட்டி மற்றும் பேக்கரி கவுண்டரின் ஒரு பார்வை.'],
+    shop_title: ['Shop Information', 'கடை தகவல்'],
+    shop_sub: ['Visit Santhosh Bakery in Veerapandi, Salem — we look forward to serving you.', 'வீரபாண்டி, சேலத்தில் உள்ள சந்தோஷ் பேக்கரிக்கு வருக — உங்களுக்கு சேவை செய்ய காத்திருக்கிறோம்.'],
+    hours_title: ['Opening Hours', 'கடை திறக்கும் நேரம்'],
+    opening_time: ['Opening Time:', 'திறக்கும் நேரம்:'],
+    closing_time: ['Closing Time:', 'மூடும் நேரம்:'],
+    sunday_holiday: ['Sunday: Holiday', 'ஞாயிறு: விடுமுறை'],
+    mon_sat: ['Mon – Sat Open', 'திங்கள் – சனி திறந்திருக்கும்'],
+    location_title: ['Shop Location', 'கடை இருப்பிடம்'],
+    shop_name_label: ['Shop Name:', 'கடையின் பெயர்:'],
+    location_label: ['Location:', 'இடம்:'],
+    phone_title: ['Contact Number', 'தொடர்பு எண்'],
+    phone_sub: ['Call us for cake orders, sweets, and chocolate enquiries.', 'கேக், இனிப்பு, சாக்லேட் ஆர்டர்களுக்கு எங்களை அழையுங்கள்.'],
+    contact_title: ['Contact Santhosh Bakery', 'சந்தோஷ் பேக்கரியைத் தொடர்பு கொள்ளுங்கள்'],
+    contact_lead: ['We are happy to help with your celebration cakes, chocolates, and sweet orders.', 'உங்கள் கொண்டாட்டக் கேக்குகள், சாக்லேட்டுகள் மற்றும் இனிப்பு ஆர்டர்களுக்கு உதவ மகிழ்ச்சியடைகிறோம்.'],
+    form_title: ['Send us an enquiry', 'விசாரணையை அனுப்புங்கள்'],
+    form_sub: ['Tell us what you need and we will get back to you. Fields marked * are required.', 'உங்களுக்கு தேவையானதை எங்களுக்குத் தெரிவியுங்கள். * குறியிடப்பட்ட புலங்கள் கட்டாயம்.'],
+    f_name: ['Full name', 'முழு பெயர்'],
+    f_phone: ['Mobile number', 'கைபேசி எண்'],
+    f_email: ['Email', 'மின்னஞ்சல்'],
+    f_product: ['Product', 'தயாரிப்பு'],
+    f_product_any: ['Any / not sure', 'எதுவும் / உறுதியில்லை'],
+    f_date: ['Preferred date', 'விரும்பிய தேதி'],
+    f_message: ['Message', 'செய்தி'],
+    f_message_ph: ['Cake design, quantity, flavour, or any other request', 'கேக் வடிவமைப்பு, அளவு, சுவை அல்லது வேறு கோரிக்கை'],
+    f_submit: ['Send enquiry', 'விசாரணையை அனுப்பு'],
+    optional: ['(optional)', '(விருப்பம்)'],
+    form_sending: ['Sending…', 'அனுப்புகிறது…'],
+    form_success: ['Thank you! Your enquiry has been received. We will contact you soon.', 'நன்றி! உங்கள் விசாரணை பெறப்பட்டது. விரைவில் தொடர்பு கொள்வோம்.'],
+    form_invalid: ['Please correct the highlighted fields.', 'குறிக்கப்பட்ட புலங்களைத் திருத்தவும்.'],
+    form_network_error: ['We could not send your enquiry. Please check your connection and try again, or call 8838116384.', 'உங்கள் விசாரணையை அனுப்ப முடியவில்லை. இணைப்பை சரிபார்த்து மீண்டும் முயலவும், அல்லது 8838116384 ஐ அழைக்கவும்.'],
+    form_server_error: ['Your enquiry could not be saved right now. Please call 8838116384.', 'உங்கள் விசாரணையை இப்போது சேமிக்க முடியவில்லை. தயவுசெய்து 8838116384 ஐ அழைக்கவும்.'],
+    form_unconfigured: ['Online enquiries are not connected yet. Please call 8838116384.', 'ஆன்லைன் விசாரணைகள் இன்னும் இணைக்கப்படவில்லை. 8838116384 ஐ அழைக்கவும்.'],
+    data_fallback: ['Live menu could not be loaded. Showing our standard range; please call to confirm availability.', 'நேரடி பட்டியல் ஏற்றப்படவில்லை. எங்கள் நிலையான வகைகளைக் காட்டுகிறோம்; கிடைப்பதை உறுதிசெய்ய அழையுங்கள்.'],
+    data_loading: ['Loading our menu…', 'எங்கள் பட்டியல் ஏற்றப்படுகிறது…'],
+    no_items: ['No items to show yet.', 'இன்னும் பொருட்கள் இல்லை.'],
+    photo_prev: ['Previous image', 'முந்தைய படம்'],
+    photo_next: ['Next image', 'அடுத்த படம்'],
+    close: ['Close', 'மூடு'],
+    toast_copy_ok: ['Copied', 'நகலெடுக்கப்பட்டது']
+  };
+
+  var ERROR_TEXT = {
+    name: ['Enter your name (2 to 80 characters).', 'உங்கள் பெயரை உள்ளிடவும் (2 முதல் 80 எழுத்துகள்).'],
+    phone: ['Enter a valid 10-digit mobile number.', 'சரியான 10 இலக்க கைபேசி எண்ணை உள்ளிடவும்.'],
+    email: ['Enter a valid email address or leave it empty.', 'சரியான மின்னஞ்சல் முகவரியை உள்ளிடவும் அல்லது காலியாக விடவும்.'],
+    preferred_date: ['Choose today or a later date.', 'இன்று அல்லது அதற்குப் பிறகு உள்ள தேதியைத் தேர்ந்தெடுக்கவும்.'],
+    message: ['Message must be 500 characters or fewer.', 'செய்தி 500 எழுத்துகளுக்குள் இருக்க வேண்டும்.']
+  };
+
+  /* ==========================================================
+     STATE
+     ========================================================== */
+  var state = {
+    lang: 'en',
+    site: null,
+    usingFallback: false,
+    lightboxIndex: 0,
+    lastFocus: null
+  };
+
+  /* ==========================================================
+     VALIDATION (pure functions; mirrored in Code.gs)
+     ========================================================== */
+  // VALIDATION START
+  function validateEnquiry(values, todayIso) {
+    var errors = {};
+    var name = (values.name || '').trim();
+    if (name.length < 2 || name.length > 80) errors.name = 'name';
+
+    var phone = (values.phone || '').replace(/[\s-]/g, '');
+    if (!/^[6-9]\d{9}$/.test(phone)) errors.phone = 'phone';
+
+    var email = (values.email || '').trim();
+    if (email && (email.length > 120 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))) errors.email = 'email';
+
+    var date = (values.preferred_date || '').trim();
+    if (date) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) errors.preferred_date = 'preferred_date';
+      else if (date < todayIso) errors.preferred_date = 'preferred_date';
+    }
+
+    var message = values.message || '';
+    if (message.length > 500) errors.message = 'message';
+
+    return {
+      errors: errors,
+      clean: { name: name, phone: phone, email: email, product: (values.product || '').trim(), preferred_date: date, message: message.trim() }
+    };
+  }
+  // VALIDATION END
+
+  /* ==========================================================
+     SHOP STATUS (Asia/Kolkata)
+     ========================================================== */
+  function shopStatus(now) {
+    var parts = new Intl.DateTimeFormat('en-US', {
+      timeZone: CONFIG.TIMEZONE, weekday: 'short', hour: 'numeric', hourCycle: 'h23'
+    }).formatToParts(now);
+    var weekday = parts.filter(function (p) { return p.type === 'weekday'; })[0].value;
+    var hour = parseInt(parts.filter(function (p) { return p.type === 'hour'; })[0].value, 10);
+    if (weekday === CONFIG.CLOSED_WEEKDAY) return 'holiday';
+    return hour >= CONFIG.OPEN_HOUR && hour < CONFIG.CLOSE_HOUR ? 'open' : 'closed';
+  }
+
+  function todayIsoIST() {
+    var parts = new Intl.DateTimeFormat('en-CA', { timeZone: CONFIG.TIMEZONE, year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date());
+    var get = function (t) { return parts.filter(function (p) { return p.type === t; })[0].value; };
+    return get('year') + '-' + get('month') + '-' + get('day');
+  }
+
+  /* ==========================================================
+     HELPERS
+     ========================================================== */
+  function t(key) {
+    var pair = I18N[key];
+    if (!pair) return key;
+    return state.lang === 'ta' ? pair[1] : pair[0];
+  }
+
+  function el(tag, attrs, children) {
+    var node = document.createElement(tag);
+    Object.keys(attrs || {}).forEach(function (k) {
+      if (k === 'text') node.textContent = attrs[k];
+      else if (k === 'html') node.innerHTML = attrs[k];
+      else node.setAttribute(k, attrs[k]);
+    });
+    (children || []).forEach(function (c) { if (c) node.appendChild(c); });
+    return node;
+  }
+
+  function icon(name) {
+    return el('span', { class: 'material-symbols-outlined', 'aria-hidden': 'true', text: name });
+  }
+
+  function setText(node, value) { node.textContent = value; }
+
+  function pick(item, base) {
+    // base: 'name' -> name_en / name_ta ; 'description' ; 'caption'
+    var en = item[base + '_en'] || '';
+    var ta = item[base + '_ta'] || en;
+    return { en: en, ta: ta, current: state.lang === 'ta' ? ta : en };
+  }
+
+  function toast(kind, message) {
+    var region = document.getElementById('toast-region');
+    var node = el('div', { class: 'toast ' + kind, role: kind === 'error' ? 'alert' : 'status', text: message });
+    region.appendChild(node);
+    setTimeout(function () { node.remove(); }, 5200);
+  }
+
+  /* ==========================================================
+     API CLIENT
+     All requests are GET. Apps Script answers GET requests with
+     Access-Control-Allow-Origin, so the page can read the JSON
+     from any origin (including a downloaded file). Writes are sent
+     as a URL parameter so no CORS preflight is needed.
+     ========================================================== */
+  var Api = {
+    request: function (params) {
+      var url = new URL(CONFIG.API_URL);
+      Object.keys(params).forEach(function (k) { url.searchParams.set(k, params[k]); });
+
+      var controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      var timer = controller ? setTimeout(function () { controller.abort(); }, CONFIG.REQUEST_TIMEOUT_MS) : null;
+
+      return fetch(url.toString(), { method: 'GET', redirect: 'follow', cache: 'no-store', signal: controller ? controller.signal : undefined })
+        .then(function (response) {
+          if (!response.ok) {
+            var err = new Error('HTTP ' + response.status);
+            err.kind = 'server';
+            throw err;
+          }
+          return response.text();
+        })
+        .then(function (text) {
+          var json;
+          try { json = JSON.parse(text); }
+          catch (e) { var bad = new Error('Unexpected response from server.'); bad.kind = 'format'; throw bad; }
+          if (!json.ok) {
+            var apiErr = new Error(json.error || 'Request failed.');
+            apiErr.kind = 'api';
+            apiErr.fields = json.fields || {};
+            throw apiErr;
+          }
+          return json.data;
+        })
+        .catch(function (err) {
+          if (err && err.name === 'AbortError') {
+            var timeout = new Error('Request timed out.');
+            timeout.kind = 'network';
+            throw timeout;
+          }
+          if (!err.kind) err.kind = 'network';
+          throw err;
+        })
+        .finally(function () { if (timer) clearTimeout(timer); });
+    },
+
+    getSite: function () { return Api.request({ action: 'site' }); },
+
+    submitEnquiry: function (payload) {
+      return Api.request({ action: 'enquiry', payload: JSON.stringify(payload) });
+    }
+  };
+
+  /* ==========================================================
+     RENDERING
+     ========================================================== */
+  function imageOrPlaceholder(wrapper, url, altText, fallbackIcon) {
+    wrapper.innerHTML = '';
+    wrapper.classList.add('media');
+    if (url) {
+      var img = el('img', { alt: altText, loading: 'lazy' });
+      img.addEventListener('load', function () { img.classList.add('loaded'); });
+      img.addEventListener('error', function () { img.remove(); });
+      img.src = url;
+      wrapper.appendChild(img);
+    }
+    wrapper.appendChild(placeholderNode(fallbackIcon));
+    return wrapper;
+  }
+
+  function placeholderNode(iconName) {
+    return el('div', { class: 'media-placeholder' }, [
+      icon(iconName || 'image'),
+      el('small', { text: t('photo_pending') })
+    ]);
+  }
+
+  function renderProducts() {
+    var grid = document.getElementById('product-grid');
+    grid.innerHTML = '';
+    var products = state.site.products;
+
+    if (state.usingFallback) {
+      grid.appendChild(el('div', { class: 'notice', role: 'status' }, [
+        icon('info'),
+        el('span', { text: t('data_fallback') })
+      ]));
+    }
+
+    if (!products.length) {
+      grid.appendChild(el('div', { class: 'list-state', text: t('no_items') }));
+      return;
+    }
+
+    products.forEach(function (product) {
+      var name = pick(product, 'name');
+      var desc = pick(product, 'description');
+
+      var productImage = product.imageUrl || imageSource(IMAGES.products[product.name_en]);
+      var media = imageOrPlaceholder(el('div', { class: 'media' }), productImage, name.current, 'bakery_dining');
+
+      var priceNode;
+      if (product.priceLabel) {
+        priceNode = el('span', { class: 'price', text: product.priceLabel });
+      } else {
+        priceNode = el('a', { class: 'price price-link', href: 'tel:+918838116384' }, [
+          document.createTextNode(t('btn_contact_price'))
+        ]);
+      }
+
+      var orderBtn = el('button', { type: 'button', class: 'btn btn-outline btn-sm', 'data-action': 'order', 'data-product': name.en }, [
+        icon('shopping_bag'),
+        el('span', { text: t('btn_order') })
+      ]);
+
+      var card = el('article', { class: 'card reveal in-view' }, [
+        media,
+        el('div', { class: 'card-body' }, [
+          el('h3', { class: 'card-title', text: name.current }),
+          el('p', { class: 'card-text', text: desc.current }),
+          el('div', { class: 'card-foot' }, [priceNode, orderBtn])
+        ])
+      ]);
+      grid.appendChild(card);
+    });
+  }
+
+  function renderGallery() {
+    var grid = document.getElementById('gallery-grid');
+    grid.innerHTML = '';
+    var items = state.site.gallery;
+    if (!items.length) {
+      grid.appendChild(el('div', { class: 'list-state', text: t('no_items') }));
+      return;
+    }
+    items.forEach(function (item, index) {
+      var caption = pick(item, 'caption');
+      var media = imageOrPlaceholder(el('div', { class: 'media' }), item.imageUrl, caption.current, 'photo_library');
+      var button = el('button', { type: 'button', 'data-action': 'lightbox', 'data-index': String(index), 'aria-label': caption.current }, [media]);
+      grid.appendChild(el('figure', { class: 'figure reveal in-view' }, [
+        button,
+        el('figcaption', { text: caption.current })
+      ]));
+    });
+  }
+
+  function renderSettings() {
+    var s = state.site.settings;
+    document.querySelectorAll('[data-field="name"]').forEach(function (n) { setText(n, s.name); });
+    document.querySelectorAll('[data-field="address"]').forEach(function (n) { setText(n, s.address); });
+    document.querySelectorAll('[data-field="openingTime"]').forEach(function (n) { setText(n, s.openingTime); });
+    document.querySelectorAll('[data-field="closingTime"]').forEach(function (n) { setText(n, s.closingTime); });
+    var maps = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(s.mapsQuery);
+    document.querySelectorAll('a[href*="google.com/maps"]').forEach(function (a) { a.href = maps; });
+    var hero = document.querySelector('[data-image="hero"] img');
+    var story = document.querySelector('[data-image="story"] img');
+    setImage(hero, s.heroImageUrl || imageSource(IMAGES.hero));
+    setImage(story, s.storyImageUrl || imageSource(IMAGES.story));
+  }
+
+  function setImage(img, url) {
+    if (!img || !url) return;
+    img.src = url;
+  }
+
+  function bindStaticImages() {
+    document.querySelectorAll('[data-image] img').forEach(function (img) {
+      img.addEventListener('load', function () { img.classList.add('loaded'); });
+      img.addEventListener('error', function () { img.classList.remove('loaded'); });
+    });
+  }
+
+  function renderProductOptions() {
+    var select = document.getElementById('f-product');
+    var current = select.value;
+    select.innerHTML = '';
+    select.appendChild(el('option', { value: '', 'data-i18n': 'f_product_any', text: t('f_product_any') }));
+    state.site.products.forEach(function (p) {
+      var label = pick(p, 'name');
+      select.appendChild(el('option', { value: p.name_en, text: label.current }));
+    });
+    select.value = current;
+  }
+
+  function applyStaticText() {
+    document.documentElement.setAttribute('data-lang', state.lang);
+    document.documentElement.setAttribute('lang', state.lang);
+    document.querySelectorAll('[data-i18n]').forEach(function (node) {
+      var key = node.getAttribute('data-i18n');
+      if (I18N[key]) node.textContent = t(key);
+    });
+    document.querySelectorAll('[data-i18n-alt]').forEach(function (node) {
+      node.setAttribute('alt', t(node.getAttribute('data-i18n-alt')));
+    });
+    document.querySelectorAll('[data-i18n-ph]').forEach(function (node) {
+      node.setAttribute('placeholder', t(node.getAttribute('data-i18n-ph')));
+    });
+    document.querySelectorAll('.lang-opt').forEach(function (node) {
+      var active = node.getAttribute('data-set') === state.lang;
+      node.classList.toggle('active', active);
+    });
+    var langBtn = document.getElementById('lang-toggle');
+    langBtn.setAttribute('aria-label', state.lang === 'ta' ? 'Switch to English' : 'தமிழுக்கு மாற்று');
+    updateShopStatus();
+  }
+
+  function renderAll() {
+    renderSettings();
+    applyStaticText();
+    renderProducts();
+    renderGallery();
+    renderProductOptions();
+  }
+
+  /* ==========================================================
+     SHOP STATUS PILL
+     ========================================================== */
+  function updateShopStatus() {
+    var pill = document.getElementById('shop-status');
+    var text = document.getElementById('shop-status-text');
+    var status = shopStatus(new Date());
+    pill.classList.remove('open', 'closed');
+    if (status === 'open') { pill.classList.add('open'); text.textContent = t('status_open') + ' · ' + state.site.settings.openingTime + '–' + state.site.settings.closingTime; }
+    else if (status === 'closed') { pill.classList.add('closed'); text.textContent = t('status_closed') + ' · ' + state.site.settings.openingTime + '–' + state.site.settings.closingTime; }
+    else { pill.classList.add('closed'); text.textContent = t('status_holiday'); }
+  }
+
+  /* ==========================================================
+     LOADING DATA
+     ========================================================== */
+  function showLoadingProducts() {
+    var grid = document.getElementById('product-grid');
+    grid.innerHTML = '';
+    grid.appendChild(el('div', { class: 'list-state' }, [
+      el('div', { class: 'spinner', role: 'status', 'aria-label': t('data_loading') }),
+      el('span', { text: t('data_loading') })
+    ]));
+  }
+
+  function loadSite() {
+    showLoadingProducts();
+    return Api.getSite()
+      .then(function (data) {
+        state.site = data;
+        state.usingFallback = false;
+      })
+      .catch(function (err) {
+        console.warn('Live data unavailable:', err && err.message);
+        state.site = FALLBACK;
+        state.usingFallback = true;
+      })
+      .then(renderAll);
+  }
+
+  /* ==========================================================
+     ENQUIRY FORM
+     ========================================================== */
+  function setFieldError(name, messageKey) {
+    var wrap = document.querySelector('[data-field-wrap="' + name + '"]');
+    var errorNode = document.getElementById('e-' + name);
+    if (!wrap || !errorNode) return;
+    if (messageKey) {
+      wrap.classList.add('invalid');
+      var known = ERROR_TEXT[messageKey];
+      errorNode.textContent = known ? (state.lang === 'ta' ? known[1] : known[0]) : messageKey;
+    } else {
+      wrap.classList.remove('invalid');
+      errorNode.textContent = '';
+    }
+  }
+
+  function clearFormErrors() {
+    ['name', 'phone', 'email', 'product', 'preferred_date', 'message'].forEach(function (n) { setFieldError(n, null); });
+  }
+
+  function showFormMessage(kind, text) {
+    var box = document.getElementById('form-message');
+    box.className = 'form-message ' + kind;
+    box.textContent = text;
+    box.hidden = false;
+  }
+
+  function hideFormMessage() {
+    var box = document.getElementById('form-message');
+    box.hidden = true;
+    box.textContent = '';
+  }
+
+  function readFormValues(form) {
+    return {
+      name: form.elements.name.value,
+      phone: form.elements.phone.value,
+      email: form.elements.email.value,
+      product: form.elements.product.value,
+      preferred_date: form.elements.preferred_date.value,
+      message: form.elements.message.value
+    };
+  }
+
+  function setSubmitting(isSubmitting) {
+    var btn = document.getElementById('submit-btn');
+    btn.disabled = isSubmitting;
+    btn.querySelector('.btn-label').textContent = isSubmitting ? t('form_sending') : t('f_submit');
+  }
+
+  function handleEnquirySubmit(event) {
+    event.preventDefault();
+    var form = event.currentTarget;
+    hideFormMessage();
+    clearFormErrors();
+
+    if (form.elements.website && form.elements.website.value) {
+      // Honeypot filled: behave as success without sending
+      form.reset();
+      showFormMessage('success', t('form_success'));
+      return;
+    }
+
+    var values = readFormValues(form);
+    var result = validateEnquiry(values, todayIsoIST());
+
+    if (Object.keys(result.errors).length) {
+      Object.keys(result.errors).forEach(function (field) { setFieldError(field, result.errors[field]); });
+      var first = form.querySelector('[data-field-wrap].invalid input, [data-field-wrap].invalid select, [data-field-wrap].invalid textarea');
+      if (first) first.focus();
+      showFormMessage('error', t('form_invalid'));
+      return;
+    }
+
+    if (!CONFIG.API_URL) {
+      showFormMessage('error', t('form_unconfigured'));
+      return;
+    }
+
+    setSubmitting(true);
+    Api.submitEnquiry(result.clean)
+      .then(function (data) {
+        form.reset();
+        document.getElementById('msg-count').textContent = '0';
+        var msg = data && data.message ? data.message : t('form_success');
+        showFormMessage('success', msg);
+        toast('success', msg);
+      })
+      .catch(function (err) {
+        if (err.kind === 'api' && err.fields && Object.keys(err.fields).length) {
+          Object.keys(err.fields).forEach(function (field) { setFieldError(field, err.fields[field]); });
+          showFormMessage('error', t('form_invalid'));
+        } else if (err.kind === 'network' || err.kind === 'format') {
+          showFormMessage('error', t('form_network_error'));
+          toast('error', t('form_network_error'));
+        } else {
+          showFormMessage('error', t('form_server_error'));
+          toast('error', t('form_server_error'));
+        }
+      })
+      .then(function () { setSubmitting(false); });
+  }
+
+  function bindForm() {
+    var form = document.getElementById('enquiry-form');
+    form.addEventListener('submit', handleEnquirySubmit);
+
+    var message = document.getElementById('f-message');
+    message.addEventListener('input', function () {
+      document.getElementById('msg-count').textContent = String(message.value.length);
+    });
+
+    // Clear a field's error as soon as the person edits it
+    form.querySelectorAll('input, select, textarea').forEach(function (input) {
+      input.addEventListener('input', function () {
+        var wrapName = input.closest('[data-field-wrap]');
+        if (wrapName) setFieldError(wrapName.getAttribute('data-field-wrap'), null);
+      });
+    });
+
+    // Live phone formatting: digits only, max 10
+    var phone = document.getElementById('f-phone');
+    phone.addEventListener('blur', function () {
+      var digits = phone.value.replace(/\D/g, '');
+      if (digits.length === 10) phone.value = digits.slice(0, 5) + ' ' + digits.slice(5);
+    });
+  }
+
+  /* ==========================================================
+     PRODUCT "ORDER" BUTTONS: preselect product and jump to form
+     ========================================================== */
+  function selectProductInForm(productEn) {
+    var select = document.getElementById('f-product');
+    select.value = productEn;
+    if (select.value !== productEn) select.value = '';
+    document.getElementById('enquiry-form').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    setTimeout(function () { document.getElementById('f-name').focus({ preventScroll: true }); }, 500);
+    toast('info', productEn + ' · ' + t('f_product'));
+  }
+
+  /* ==========================================================
+     GALLERY LIGHTBOX
+     ========================================================== */
+  function openLightbox(index) {
+    state.lastFocus = document.activeElement;
+    state.lightboxIndex = index;
+    var box = document.getElementById('lightbox');
+    box.hidden = false;
+    renderLightbox();
+    box.querySelector('[data-lb="close"]').focus();
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeLightbox() {
+    document.getElementById('lightbox').hidden = true;
+    document.body.style.overflow = '';
+    if (state.lastFocus && state.lastFocus.focus) state.lastFocus.focus();
+  }
+
+  function stepLightbox(delta) {
+    var count = state.site.gallery.length;
+    if (!count) return;
+    state.lightboxIndex = (state.lightboxIndex + delta + count) % count;
+    renderLightbox();
+  }
+
+  function renderLightbox() {
+    var item = state.site.gallery[state.lightboxIndex];
+    if (!item) return;
+    var caption = pick(item, 'caption');
+    var media = document.getElementById('lb-media');
+    var img = document.getElementById('lb-img');
+    img.classList.remove('loaded');
+    img.removeAttribute('src');
+    img.alt = caption.current;
+    if (item.imageUrl) {
+      img.onload = function () { img.classList.add('loaded'); };
+      img.onerror = function () { img.classList.remove('loaded'); };
+      img.src = item.imageUrl;
+    }
+    document.getElementById('lb-caption').textContent = caption.current + ' · ' + (state.lightboxIndex + 1) + '/' + state.site.gallery.length;
+  }
+
+  /* ==========================================================
+     NAVIGATION, MENU, LANGUAGE, ANIMATIONS
+     ========================================================== */
+  function setMenu(open) {
+    var nav = document.getElementById('main-nav');
+    var btn = document.getElementById('menu-toggle');
+    nav.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  }
+
+  function bindNavigation() {
+    var toggle = document.getElementById('menu-toggle');
+    toggle.addEventListener('click', function () {
+      setMenu(toggle.getAttribute('aria-expanded') !== 'true');
+    });
+
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape') {
+        setMenu(false);
+        if (!document.getElementById('lightbox').hidden) closeLightbox();
+      }
+      if (!document.getElementById('lightbox').hidden) {
+        if (event.key === 'ArrowLeft') stepLightbox(-1);
+        if (event.key === 'ArrowRight') stepLightbox(1);
+      }
+    });
+
+    document.addEventListener('click', function (event) {
+      var target = event.target;
+      var actionNode = target.closest ? target.closest('[data-action]') : null;
+      var lbNode = target.closest ? target.closest('[data-lb]') : null;
+
+      if (lbNode) {
+        var lbAction = lbNode.getAttribute('data-lb');
+        if (lbAction === 'close') closeLightbox();
+        if (lbAction === 'prev') stepLightbox(-1);
+        if (lbAction === 'next') stepLightbox(1);
+        return;
+      }
+
+      if (actionNode) {
+        var action = actionNode.getAttribute('data-action');
+        if (action === 'order') {
+          selectProductInForm(actionNode.getAttribute('data-product'));
+        } else if (action === 'lightbox') {
+          openLightbox(parseInt(actionNode.getAttribute('data-index'), 10));
+        }
+        return;
+      }
+
+      var link = target.closest ? target.closest('a[href^="#"]') : null;
+      if (link) {
+        var id = link.getAttribute('href').slice(1);
+        var section = id ? document.getElementById(id) : null;
+        if (section) {
+          event.preventDefault();
+          setMenu(false);
+          section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          try { history.replaceState(null, '', '#' + id); } catch (e) { /* sandboxed: ignore */ }
+        }
+      }
+    });
+
+    // Close the lightbox if the backdrop itself is clicked
+    document.getElementById('lightbox').addEventListener('click', function (event) {
+      if (event.target.id === 'lightbox') closeLightbox();
+    });
+
+    // Highlight the nav link for the section in view
+    var navLinks = document.querySelectorAll('.main-nav a[data-nav]');
+    if ('IntersectionObserver' in window) {
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          navLinks.forEach(function (a) {
+            a.classList.toggle('active', a.getAttribute('data-nav') === entry.target.id);
+          });
+        });
+      }, { rootMargin: '-45% 0px -50% 0px' });
+      ['home', 'products', 'history', 'gallery', 'location', 'contact'].forEach(function (id) {
+        var section = document.getElementById(id);
+        if (section) observer.observe(section);
+      });
+    }
+  }
+
+  function bindLanguage() {
+    var saved = null;
+    try { saved = window.localStorage.getItem(CONFIG.LANG_KEY); } catch (e) { saved = null; }
+    state.lang = saved === 'ta' ? 'ta' : 'en';
+
+    document.getElementById('lang-toggle').addEventListener('click', function () {
+      state.lang = state.lang === 'en' ? 'ta' : 'en';
+      try { window.localStorage.setItem(CONFIG.LANG_KEY, state.lang); } catch (e) { /* storage blocked */ }
+      renderAll();
+    });
+  }
+
+  function bindReveal() {
+    var items = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window)) {
+      items.forEach(function (n) { n.classList.add('in-view'); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    items.forEach(function (n) { if (!n.classList.contains('in-view')) io.observe(n); });
+  }
+
+  /* ==========================================================
+     START
+     ========================================================== */
+  function init() {
+    document.getElementById('year').textContent = String(new Date().getFullYear());
+    bindLanguage();
+    bindNavigation();
+    bindForm();
+    bindReveal();
+
+    // Show built-in content straight away, with a loading indicator in the
+    // product list, then replace it with live data from Google Sheets.
+    state.site = FALLBACK;
+    bindStaticImages();
+    applyStaticText();
+    renderSettings();
+    renderGallery();
+    renderProductOptions();
+    loadSite().then(function () {
+      // Refresh the shop status every minute
+      setInterval(updateShopStatus, 60 * 1000);
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+  </script>
+</body>
+</html>
